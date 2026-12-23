@@ -1022,9 +1022,9 @@ export class PhoneCall {
      * @param {string} [param.connectionId] - optional connectionID representing a call leg.
      * @param {typeof Constants.CALL_TYPE[keyof typeof Constants.CALL_TYPE]}  [param.callType] - The type of the call, one of the CALL_TYPE values
      * @param {typeof Constants.CALL_SUBTYPE[keyof typeof Constants.CALL_SUBTYPE]} [param.callSubtype] - The subtype of the call, one of the CALL_SUBTYPE values
-     * @param {Contact} [param.contact] - The Call Target / Contact . TODO: to be deprecated, replace with toContact
+     * @param {Contact|null} [param.contact] - The Call Target / Contact . TODO: to be deprecated, replace with toContact
      * @param {string} [param.state] - The state of the call, i.e. ringing, connected, declined, failed 
-     * @param {PhoneCallAttributes} [param.callAttributes] - Any additional call attributes
+     * @param {PhoneCallAttributes|null} [param.callAttributes] - Any additional call attributes
      * @param {string} [param.phoneNumber] - The phone number associated with this call (usually external number)
      * @param {CallInfo} [param.callInfo]
      * @param {string} [param.reason]
@@ -1067,6 +1067,7 @@ export class PhoneCall {
         }
         if (contact) {
             Validator.validateClassObject(contact, Contact);
+            /** @type {Contact|undefined} */
             this.contact = contact;
         }
         if (fromContact) {
@@ -1092,6 +1093,7 @@ export class PhoneCall {
             this.agentARN = agentARN;
         }
         this.state = state;
+        /** @type {PhoneCallAttributes|null|undefined} */
         this.callAttributes = callAttributes;
     }
 }

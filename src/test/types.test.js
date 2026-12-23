@@ -1041,6 +1041,16 @@ describe('Types validation tests', () => {
         const connectionId = 'connectionId';
 
         describe('PhoneCall success tests', () => {
+            it('Leaves contact unset and preserves omitted or null call attributes', () => {
+                const omitted = new PhoneCall({ callId });
+                expect(omitted.contact).toBeUndefined();
+                expect(omitted.callAttributes).toBeUndefined();
+
+                const explicit = new PhoneCall({ callId, contact: null, callAttributes: null });
+                expect(explicit.contact).toBeUndefined();
+                expect(explicit.callAttributes).toBeNull();
+            });
+
             it('Should create a PhoneCall object without error', () => {
                 let phoneCall;
 
