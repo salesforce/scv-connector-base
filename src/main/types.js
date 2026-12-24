@@ -501,9 +501,9 @@ export class ParticipantResult {
      * @param {CallInfo} param.callInfo
      * @param {PhoneCallAttributes} [param.callAttributes] - Any additional call attributes
      * @param {string} param.phoneNumber
-     * @param {string} param.callId
+     * @param {string} [param.callId]
      * @param {Contact} param.contact
-     * @param {string} param.connectionId - optional connectionID representing a call leg.
+     * @param {string} [param.connectionId] - Call leg ID. Defaults to callId.
      */
     constructor({ initialCallHasEnded, callInfo, callAttributes, phoneNumber, callId, contact = null , connectionId}) {
         Validator.validateClassObject(callInfo, CallInfo);
@@ -511,9 +511,11 @@ export class ParticipantResult {
         this.callInfo = callInfo;
         this.callAttributes = callAttributes;
         this.phoneNumber = phoneNumber;
+        /** @type {string|undefined} */
         this.callId = callId;
         this.contact = contact
         if (connectionId) {
+            /** @type {string|undefined} */
             this.connectionId = connectionId;
         } else {
             this.connectionId = callId;
