@@ -1750,6 +1750,12 @@ describe('Types validation tests', () => {
             expect(contactsFilter.offset).toEqual(offset);
             expect(contactsFilter.types).toEqual(types);
         });
+        it('should reject an unknown contact type alongside a valid type', () => {
+            const types = [Constants.CONTACTS_FILTER_TYPES.AGENT, 'UNKNOWN'];
+            expect(() => {
+                new ContactsFilter({types});
+            }).toThrowError(/Invalid argument.*UNKNOWN/);
+        });
         it('should create a ContactsFilter object with null input', () => {
             expect(() => {
                 new ContactsFilter();
