@@ -479,6 +479,17 @@ describe('Types validation tests', () => {
     });
 
     describe('ParticipantResult tests', () => {
+        it('Allows a missing callId with or without an explicit connectionId', () => {
+            const options = { initialCallHasEnded: true, callInfo: dummyCallInfo, phoneNumber: '123' };
+            const result = new ParticipantResult(options);
+            expect(result.callId).toBeUndefined();
+            expect(result.connectionId).toBeUndefined();
+
+            const leg = new ParticipantResult({ ...options, connectionId: 'leg' });
+            expect(leg.callId).toBeUndefined();
+            expect(leg.connectionId).toBe('leg');
+        });
+
         it('Should create ParticipantResult object', () => {
             const dummyPhoneNumber = 'phoneNumber';
             const callId = 'callid';

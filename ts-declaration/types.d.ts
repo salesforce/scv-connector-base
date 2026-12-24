@@ -459,26 +459,28 @@ export class ParticipantResult {
      * @param {CallInfo} param.callInfo
      * @param {PhoneCallAttributes} [param.callAttributes] - Any additional call attributes
      * @param {string} param.phoneNumber
-     * @param {string} param.callId
+     * @param {string} [param.callId]
      * @param {Contact} param.contact
-     * @param {string} param.connectionId - optional connectionID representing a call leg.
+     * @param {string} [param.connectionId] - Call leg ID. Defaults to callId.
      */
     constructor({ initialCallHasEnded, callInfo, callAttributes, phoneNumber, callId, contact, connectionId }: {
         initialCallHasEnded: boolean;
         callInfo: CallInfo;
         callAttributes?: PhoneCallAttributes;
         phoneNumber: string;
-        callId: string;
+        callId?: string;
         contact: Contact;
-        connectionId: string;
+        connectionId?: string;
     });
     initialCallHasEnded: boolean;
     callInfo: CallInfo;
     callAttributes: PhoneCallAttributes;
     phoneNumber: string;
-    callId: string;
+    /** @type {string|undefined} */
+    callId: string | undefined;
     contact: Contact;
-    connectionId: string;
+    /** @type {string|undefined} */
+    connectionId: string | undefined;
 }
 /**
  * Class representing result type for getContacts()
