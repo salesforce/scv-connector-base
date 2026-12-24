@@ -1821,7 +1821,7 @@ export class ContactsFilter {
             Validator.validateNumber(limit);
             Validator.validateNumber(offset);
             for (const type of types){
-                Validator.validateEnum(types, Object.values(constants.CONTACTS_FILTER_TYPES));
+                Validator.validateEnum(type, Object.values(constants.CONTACTS_FILTER_TYPES));
             }
             this.contains = contains;
             this.limit = limit;
